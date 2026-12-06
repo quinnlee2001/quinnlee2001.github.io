@@ -148,6 +148,9 @@ const WORKS = [
    tags:"금주법 시대 범죄물", bg:"#100b08", fg:"#efe4c9", accent:"#c9a24a", live:true},
   {slug:"crashsite", title:"불시착한 사람, 여기 또 있습니다", line:"먼저 떨어진 사람들이 당신을 기다립니다.",
    tags:"행성 불시착 생존물", bg:"#0b1222", fg:"#eef1f4", accent:"#ff6a1a", live:true},
+  // 11번부터는 사이트가 올라오는 대로 넣는다. 빠진 번호가 있어 no(만든 차례)를 적는다. live 는 사이트가 뜬 것을 확인한 뒤에 넣는다(없으면 허브가 스스로 확인한다)
+  {no:14, slug:"jeonha", title:"전하, 아니 되옵니다", line:"임금인데 윤허가 안 납니다.",
+   tags:"궁중 풍자극 · 가상의 조선", bg:"#f2e8d2", fg:"#211c16", accent:"#b3261e"},
 ];
 const LOGOS = ["title-logo.webp", "title.webp"];   // 소개 사이트의 제목 그림 이름(있는 것을 차례로 찾는다)
 
@@ -172,7 +175,7 @@ function tryLogo(card, w, i){
   img.src = "/" + w.slug + "/images/" + LOGOS[i];
 }
 
-WORKS.forEach((w, i) => { w.no = i + 1; });
+WORKS.forEach((w, i) => { w.no = w.no || i + 1; });
 const opened = WORKS.filter(w => w.crack).sort((a, b) => (b.released || 0) - (a.released || 0));
 const coming = WORKS.filter(w => !w.crack).sort((a, b) => b.no - a.no);
 const gridOpen = document.getElementById("grid-open"), gridSoon = document.getElementById("grid-soon");
