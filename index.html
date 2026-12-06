@@ -167,10 +167,10 @@ WORKS.forEach((w, i) => {
   card.style.cssText = `--wbg:${w.bg};--wfg:${w.fg};--accent:${w.accent}`;
   const open = !!w.crack;
   card.innerHTML = `
-    <a class="door noimg">
+    <a class="door">
       <span class="num">${String(i + 1).padStart(2, "0")}</span>
       <span class="chip ${open ? "open" : ""}">${open ? "공개 중" : "준비 중"}</span>
-      <img alt="${esc(w.title)}" loading="lazy">
+      <img alt="${esc(w.title)}">
       <span class="fallback">${esc(w.title)}</span>
     </a>
     <div class="body">
@@ -186,6 +186,7 @@ WORKS.forEach((w, i) => {
   setSite(card, w, !!w.live);
   if(w.live){ tryLogo(card, w, 0); }
   else{
+    card.querySelector(".door").classList.add("noimg");   // 사이트가 없으면 제목을 글자로
     // 아직 표시하지 않은 사이트가 그새 올라왔는지 본다(같은 주소 아래라 확인할 수 있다)
     fetch("/" + w.slug + "/", {method:"HEAD"}).then(r => { if(r.ok){ setSite(card, w, true); tryLogo(card, w, 0); } }).catch(() => {});
   }
