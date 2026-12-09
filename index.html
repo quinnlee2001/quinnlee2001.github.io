@@ -77,6 +77,8 @@ h1 i{font-style:normal;color:var(--gold)}
 
 /* 작품 카드 */
 .grid{display:grid;gap:26px;grid-template-columns:repeat(auto-fill,minmax(340px,1fr))}
+#grid-old{grid-template-columns:repeat(auto-fill,minmax(255px,1fr));gap:20px}
+#grid-old .door{padding:20px 22px}
 .card{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--panel);transition:transform .18s ease,border-color .18s ease}
 .card:hover,.card:focus-within{transform:translateY(-3px);border-color:var(--accent)}
 .door{position:relative;display:flex;align-items:center;justify-content:center;aspect-ratio:16/9;padding:26px 30px;background:var(--wbg);color:var(--wfg);text-decoration:none}
@@ -144,6 +146,7 @@ a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
     </a>
     <nav class="nav" aria-label="차례">
       <a href="#works">공개 중인 이야기</a>
+      <a href="#old">구판</a>
       <a href="#about">안내</a>
     </nav>
   </div>
@@ -155,7 +158,7 @@ a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
       <div>
         <div class="eyebrow">크랙 스토리 · QuinnlyIRL</div>
         <h1>문 열어 둔<br>세계들<i>.</i></h1>
-        <p class="punch">한 주에 한 편,<br>문을 하나씩 엽니다.</p>
+        <p class="punch">화요일과 금요일,<br>문을 하나씩 엽니다.</p>
         <p class="lead">크랙(crack.wrtn.ai)에 올린 이야기를 한자리에 모았습니다. 카드를 누르면 그 세계의 안내문으로, '크랙에서 플레이'를 누르면 바로 이야기로 갑니다.</p>
         <a class="cta" href="#works">이야기 보기 <span aria-hidden="true">↓</span></a>
       </div>
@@ -175,10 +178,20 @@ a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
     </div>
   </section>
 
+  <section class="sec" id="old">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><div class="mono">02 / First Editions</div><h2>구판<i>.</i></h2></div>
+        <p>처음 냈던 판입니다. 크랙에서 그대로 플레이할 수 있고, 새로 만든 RE가 차례로 나옵니다.</p>
+      </div>
+      <div class="grid" id="grid-old"></div>
+    </div>
+  </section>
+
   <section class="sec" id="about">
     <div class="wrap">
       <div class="sec-head">
-        <div><div class="mono">02 / Before You Play</div><h2>들어가기 전에<i>.</i></h2></div>
+        <div><div class="mono">03 / Before You Play</div><h2>들어가기 전에<i>.</i></h2></div>
         <p>모든 작품에 똑같이 적용되는 것입니다.</p>
       </div>
       <div class="notes">
@@ -268,10 +281,11 @@ const LOGOS = ["title-logo.webp", "title.webp"];   // 소개 사이트의 제목
 const HEROS = ["hero.webp", "hero.jpg"];           // 첫 화면 큰 그림(사이트에 있으면 씀, 없으면 작품 색 + 제목 그림)
 const esc = s => s.replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 
+const base = w => "/" + w.slug + "/" + (w.gupan ? "gupan/" : "");
 function setSite(card, w, live){
   const door = card.querySelector(".door"), btn = card.querySelector(".btn.site");
   if(live){
-    door.href = btn.href = "/" + w.slug + "/";
+    door.href = btn.href = base(w);
     btn.removeAttribute("aria-disabled"); btn.textContent = "안내문 보기 ↗";
     door.setAttribute("aria-label", w.title + " 안내문 보기");
   }else{
@@ -282,7 +296,7 @@ function setSite(card, w, live){
 function tryImg(img, w, names, i, onFail){
   if(i >= names.length){ onFail(); return; }
   img.onerror = () => tryImg(img, w, names, i + 1, onFail);
-  img.src = "/" + w.slug + "/images/" + names[i];
+  img.src = base(w) + "images/" + names[i];
 }
 
 WORKS.forEach((w, i) => { w.no = w.no || i + 1; });
@@ -290,16 +304,16 @@ const opened = WORKS.filter(w => w.crack && !w.old).sort((a, b) => (b.released |
 const grid = document.getElementById("grid-open");
 
 if(!opened.length){
-  grid.outerHTML = `<div class="none"><b>첫 문을 여는 중입니다</b>공개되는 날 여기에 가장 먼저 붙습니다.</div>`;
+  grid.outerHTML = `<div class="none"><b>새로 만든 판을 여는 중입니다</b>공개되는 날 여기에 가장 먼저 붙습니다. 그동안은 아래 구판을 플레이할 수 있습니다.</div>`;
 }
-opened.forEach(w => {
+function addCard(w, gridEl, old){
   const card = document.createElement("article");
   card.className = "card";
   card.style.cssText = `--wbg:${w.bg};--wfg:${w.fg};--accent:${w.accent}`;
   card.innerHTML = `
     <a class="door">
       <span class="num">No. ${String(w.no).padStart(2, "0")}${w.re ? " RE" : ""}</span>
-      <span class="chip">OPEN</span>
+      <span class="chip">${old ? "구판" : "OPEN"}</span>
       <img alt="${esc(w.title)}">
       <span class="fallback">${esc(w.title)}</span>
       <span class="arrow" aria-hidden="true">↗</span>
@@ -313,13 +327,22 @@ opened.forEach(w => {
         <a class="btn site"></a>
       </div>
     </div>`;
-  grid.appendChild(card);
+  gridEl.appendChild(card);
   const door = card.querySelector(".door"), img = door.querySelector("img");
-  setSite(card, w, !!w.live);
+  const show = () => { setSite(card, w, true); tryImg(img, w, LOGOS, 0, () => door.classList.add("noimg")); };
   img.onload = () => door.classList.remove("noimg");
-  tryImg(img, w, LOGOS, 0, () => door.classList.add("noimg"));
-  if(!w.live) fetch("/" + w.slug + "/", {method:"HEAD"}).then(r => { if(r.ok) setSite(card, w, true); }).catch(() => {});
-});
+  setSite(card, w, false); door.classList.add("noimg");
+  if(old){
+    // 구판 사이트: RE가 원래 주소를 이어받으면 /<slug>/gupan/ 으로 옮긴다(제작가이드 8-4). 옮겨졌는지 보고 고른다
+    fetch("/" + w.slug + "/gupan/", {method:"HEAD"}).then(r => { w.gupan = r.ok; show(); }).catch(show);
+  }else if(w.live){ show(); }
+  else fetch(base(w), {method:"HEAD"}).then(r => { if(r.ok) show(); }).catch(() => {});
+}
+opened.forEach(w => addCard(w, grid, false));
+const olds = WORKS.filter(w => w.old && w.crack).sort((a, b) => (a.released || 0) - (b.released || 0));
+const gridOld = document.getElementById("grid-old");
+if(!olds.length) document.getElementById("old").hidden = true;
+olds.forEach(w => addCard(w, gridOld, true));
 
 // 첫 화면 오른쪽: 가장 최근에 연 작품
 const feat = document.getElementById("feat");
@@ -340,14 +363,14 @@ if(f){
 }
 
 document.getElementById("strip").innerHTML =
-  `<span>공개 중 <b>${opened.length}</b>편</span><span>한 주에 한 편</span><span>권장 모드 · 울트라챗 1.0</span><a href="#works" style="text-decoration:none">이야기 보기 ↓</a>`;
+  `<span>공개 중 <b>${opened.length}</b>편 · 구판 <b>${olds.length}</b>편</span><span>화·금, 한 주에 두 편</span><span>권장 모드 · 울트라챗 1.0</span><a href="#works" style="text-decoration:none">이야기 보기 ↓</a>`;
 
 // 차례 띠: 지금 보고 있는 절에 밑줄
 const links = [...document.querySelectorAll(".nav a")];
 const io = new IntersectionObserver(es => es.forEach(e => {
   if(e.isIntersecting) links.forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#" + e.target.id));
 }), {rootMargin:"-40% 0px -55% 0px"});
-["works","about"].forEach(id => io.observe(document.getElementById(id)));
+["works","old","about"].forEach(id => io.observe(document.getElementById(id)));
 </script>
 </body>
 </html>
