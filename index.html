@@ -146,6 +146,7 @@ a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
     </a>
     <nav class="nav" aria-label="차례">
       <a href="#works">공개 중인 이야기</a>
+      <a href="#soon">공개 예정</a>
       <a href="#old">구판</a>
       <a href="#about">안내</a>
     </nav>
@@ -178,10 +179,20 @@ a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
     </div>
   </section>
 
+  <section class="sec" id="soon">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><div class="mono">02 / Coming Soon</div><h2>공개 예정<i>.</i></h2></div>
+        <p>화요일과 금요일에 하나씩 엽니다. 안내문은 미리 읽어 볼 수 있습니다.</p>
+      </div>
+      <div class="grid" id="grid-soon"></div>
+    </div>
+  </section>
+
   <section class="sec" id="old">
     <div class="wrap">
       <div class="sec-head">
-        <div><div class="mono">02 / First Editions</div><h2>구판<i>.</i></h2></div>
+        <div><div class="mono">03 / First Editions</div><h2>구판<i>.</i></h2></div>
         <p>처음 냈던 판입니다. 크랙에서 그대로 플레이할 수 있고, 새로 만든 RE가 차례로 나옵니다.</p>
       </div>
       <div class="grid" id="grid-old"></div>
@@ -191,7 +202,7 @@ a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
   <section class="sec" id="about">
     <div class="wrap">
       <div class="sec-head">
-        <div><div class="mono">03 / Before You Play</div><h2>들어가기 전에<i>.</i></h2></div>
+        <div><div class="mono">04 / Before You Play</div><h2>들어가기 전에<i>.</i></h2></div>
         <p>모든 작품에 똑같이 적용되는 것입니다.</p>
       </div>
       <div class="notes">
@@ -233,11 +244,18 @@ const WORKS = [
    tags:"히어로물 · 블랙코미디 · 대전", bg:"#0b1322", fg:"#e9eef7", accent:"#ffd84d",
    crack:"6b164a6ac50d4b96966bc75c", released:4, live:true},
   // RE: 공개하면 crack·released를 넣는다. slug는 원래 주소를 이어받는다(구판은 /gupan/, 제작가이드 8-4)
-  {no:1, slug:"baekya", re:true, title:"세상은 망해도 백야는 영업 중 RE", line:"멸망 40주년 기념, 전 좌석 정상 영업합니다.",
+  // soon = 공개 예정일(2026-12-09 제작자: "공개 준비가 거의 완성된 작품들은 웹사이트에 올려놓기는 하자"). site = 공개 전 안내문 자리
+  {no:1, slug:"baekya", re:true, soon:"2026-12-11", site:"/baekya/re-draft/", title:"세상은 망해도 백야는 영업 중 RE", line:"멸망 40주년 기념, 전 좌석 정상 영업합니다.",
    tags:"포스트 아포칼립스 · 블랙코미디 · 산꼭대기 카지노", bg:"#27070d", fg:"#f2ecd9", accent:"#d9a441"},
-  {slug:"zombiezone", title:"전방에 좀비 출몰 구간입니다", line:"남쪽은 안전하다고 했습니다. 라디오가요.",
+  {no:2, slug:"oraeorae", re:true, soon:"2026-12-15", site:"/oraeorae/re-draft/", title:"오래오래 살았습니다만 RE", line:"옛날 옛적 그 사람들, 지금 서울에 삽니다.",
+   tags:"현대 판타지 · 느와르 · 서울", bg:"#0d0f17", fg:"#ece5d3", accent:"#ff4f9a"},
+  {no:3, slug:"team2", re:true, soon:"2026-12-18", site:"/team2/re-draft/", title:"특수폐기물 2팀은 없는 부서입니다 RE", line:"발령을 축하드립니다. 소속: 해당 없음.",
+   tags:"사이버펑크 · 블랙코미디 · 인천", bg:"#1b2220", fg:"#efe9d8", accent:"#5fb3ac"},
+  {no:4, slug:"sclass", re:true, soon:"2026-12-22", site:"/sclass/re-draft/", title:"S급은 오늘 연차입니다 RE", line:"죄송합니다. S급은 오늘 연차입니다.",
+   tags:"히어로물 · 블랙코미디 · 대전", bg:"#0b1322", fg:"#e9eef7", accent:"#ffd84d"},
+  {slug:"zombiezone", soon:"2026-12-25", title:"전방에 좀비 출몰 구간입니다", line:"남쪽은 안전하다고 했습니다. 라디오가요.",
    tags:"좀비 아포칼립스 · 로드무비 · 서울에서 남쪽으로", bg:"#17191d", fg:"#eef0f2", accent:"#f5c400", live:true},
-  {slug:"gatherer", title:"출입 금지 7년째, 신입 채집꾼 구함", line:"일당 높음. 생존 확률은 공개합니다.",
+  {slug:"gatherer", soon:"2026-12-29", title:"출입 금지 7년째, 신입 채집꾼 구함", line:"일당 높음. 생존 확률은 공개합니다.",
    tags:"생존물 · 군상극 · 출입 금지 구역", bg:"#0c0f14", fg:"#f4f6fa", accent:"#e08a3c", live:true},
   {slug:"emptythrone", title:"빈 왕좌, 앉을 사람 구함", line:"왕좌가 다섯 해째 비었습니다. 지원은 여관에서.",
    tags:"중세 판타지 · 전쟁과 세력 키우기 · 왕이 빈 나라", bg:"#17120d", fg:"#efe6d2", accent:"#c9a24a", live:true},
@@ -281,7 +299,9 @@ const LOGOS = ["title-logo.webp", "title.webp"];   // 소개 사이트의 제목
 const HEROS = ["hero.webp", "hero.jpg"];           // 첫 화면 큰 그림(사이트에 있으면 씀, 없으면 작품 색 + 제목 그림)
 const esc = s => s.replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 
-const base = w => "/" + w.slug + "/" + (w.gupan ? "gupan/" : "");
+const base = w => (!w.crack && w.site) ? w.site : "/" + w.slug + "/" + (w.gupan ? "gupan/" : "");
+const DAYS = "일월화수목금토";
+const soonLabel = w => { const d = new Date(w.soon + "T00:00:00+09:00"); return `${d.getMonth()+1}월 ${d.getDate()}일(${DAYS[d.getDay()]}) 공개`; };
 function setSite(card, w, live){
   const door = card.querySelector(".door"), btn = card.querySelector(".btn.site");
   if(live){
@@ -304,16 +324,17 @@ const opened = WORKS.filter(w => w.crack && !w.old).sort((a, b) => (b.released |
 const grid = document.getElementById("grid-open");
 
 if(!opened.length){
-  grid.outerHTML = `<div class="none"><b>새로 만든 판을 여는 중입니다</b>공개되는 날 여기에 가장 먼저 붙습니다. 그동안은 아래 구판을 플레이할 수 있습니다.</div>`;
+  grid.outerHTML = `<div class="none"><b>새로 만든 판을 여는 중입니다</b>공개되는 날 여기에 가장 먼저 붙습니다. 그동안은 아래 공개 예정작의 안내문을 읽거나 구판을 플레이할 수 있습니다.</div>`;
 }
-function addCard(w, gridEl, old){
+function addCard(w, gridEl, mode){
+  const old = mode === "old", soon = mode === "soon";
   const card = document.createElement("article");
   card.className = "card";
   card.style.cssText = `--wbg:${w.bg};--wfg:${w.fg};--accent:${w.accent}`;
   card.innerHTML = `
     <a class="door">
       <span class="num">No. ${String(w.no).padStart(2, "0")}${w.re ? " RE" : ""}</span>
-      <span class="chip">${old ? "구판" : "OPEN"}</span>
+      <span class="chip">${old ? "구판" : soon ? esc(soonLabel(w).replace(" 공개","")) : "OPEN"}</span>
       <img alt="${esc(w.title)}">
       <span class="fallback">${esc(w.title)}</span>
       <span class="arrow" aria-hidden="true">↗</span>
@@ -323,7 +344,7 @@ function addCard(w, gridEl, old){
       <p class="line">${esc(w.line)}</p>
       <ul class="tags">${w.tags.split("·").map(t => `<li>${esc(t.trim())}</li>`).join("")}</ul>
       <div class="acts">
-        <a class="btn play" href="https://crack.wrtn.ai/detail/${w.crack}" target="_blank" rel="noopener">크랙에서 플레이</a>
+        ${soon ? `<a class="btn play" aria-disabled="true">${esc(soonLabel(w))}</a>` : `<a class="btn play" href="https://crack.wrtn.ai/detail/${w.crack}" target="_blank" rel="noopener">크랙에서 플레이</a>`}
         <a class="btn site"></a>
       </div>
     </div>`;
@@ -338,21 +359,26 @@ function addCard(w, gridEl, old){
   }else if(w.live){ show(); }
   else fetch(base(w), {method:"HEAD"}).then(r => { if(r.ok) show(); }).catch(() => {});
 }
-opened.forEach(w => addCard(w, grid, false));
+opened.forEach(w => addCard(w, grid, "open"));
+const soonList = WORKS.filter(w => w.soon && !w.crack).sort((a, b) => a.soon.localeCompare(b.soon));
+const gridSoon = document.getElementById("grid-soon");
+if(!soonList.length) document.getElementById("soon").hidden = true;
+soonList.forEach(w => addCard(w, gridSoon, "soon"));
 const olds = WORKS.filter(w => w.old && w.crack).sort((a, b) => (a.released || 0) - (b.released || 0));
 const gridOld = document.getElementById("grid-old");
 if(!olds.length) document.getElementById("old").hidden = true;
-olds.forEach(w => addCard(w, gridOld, true));
+olds.forEach(w => addCard(w, gridOld, "old"));
 
 // 첫 화면 오른쪽: 가장 최근에 연 작품
 const feat = document.getElementById("feat");
-const f = opened[0];
+const f = opened[0] || soonList[0];
 if(f){
-  feat.outerHTML = `<a class="feat" id="feat" href="https://crack.wrtn.ai/detail/${f.crack}" target="_blank" rel="noopener" style="--wbg:${f.bg};--wfg:${f.fg};--accent:${f.accent}">
+  const fhref = f.crack ? `https://crack.wrtn.ai/detail/${f.crack}" target="_blank" rel="noopener` : "#soon";
+  feat.outerHTML = `<a class="feat" id="feat" href="${fhref}" style="--wbg:${f.bg};--wfg:${f.fg};--accent:${f.accent}">
     <img class="art" alt="" hidden><img class="logo" alt="${esc(f.title)}"><span class="ftitle" hidden>${esc(f.title)}</span><span class="shade"></span>
-    <span class="tagnew">LATEST</span>
+    <span class="tagnew">${f.crack ? "LATEST" : "NEXT · " + esc(soonLabel(f))}</span>
     <span class="info"><span class="mono">No. ${String(f.no).padStart(2,"0")}${f.re ? " RE" : ""} · ${esc(f.tags.split("·").pop().trim())}</span><b>${esc(f.title)}</b><span>${esc(f.line)}</span></span>
-    <span class="go" aria-hidden="true">↗</span></a>`;
+    <span class="go" aria-hidden="true">${f.crack ? "↗" : "↓"}</span></a>`;
   const el = document.getElementById("feat"), art = el.querySelector(".art"), logo = el.querySelector(".logo");
   art.onload = () => { art.hidden = false; logo.hidden = true; };
   tryImg(art, f, HEROS, 0, () => {});
@@ -363,14 +389,14 @@ if(f){
 }
 
 document.getElementById("strip").innerHTML =
-  `<span>공개 중 <b>${opened.length}</b>편 · 구판 <b>${olds.length}</b>편</span><span>화·금, 한 주에 두 편</span><span>권장 모드 · 울트라챗 1.0</span><a href="#works" style="text-decoration:none">이야기 보기 ↓</a>`;
+  `<span>공개 중 <b>${opened.length}</b>편 · 예정 <b>${soonList.length}</b>편 · 구판 <b>${olds.length}</b>편</span><span>화·금, 한 주에 두 편</span><span>권장 모드 · 울트라챗 1.0</span><a href="#works" style="text-decoration:none">이야기 보기 ↓</a>`;
 
 // 차례 띠: 지금 보고 있는 절에 밑줄
 const links = [...document.querySelectorAll(".nav a")];
 const io = new IntersectionObserver(es => es.forEach(e => {
   if(e.isIntersecting) links.forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#" + e.target.id));
 }), {rootMargin:"-40% 0px -55% 0px"});
-["works","old","about"].forEach(id => io.observe(document.getElementById(id)));
+["works","soon","old","about"].forEach(id => io.observe(document.getElementById(id)));
 </script>
 </body>
 </html>
