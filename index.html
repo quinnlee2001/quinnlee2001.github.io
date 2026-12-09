@@ -360,18 +360,21 @@ function addCard(w, gridEl, mode){
   else fetch(base(w), {method:"HEAD"}).then(r => { if(r.ok) show(); }).catch(() => {});
 }
 opened.forEach(w => addCard(w, grid, "open"));
-const soonList = WORKS.filter(w => w.soon && !w.crack).sort((a, b) => a.soon.localeCompare(b.soon));
+// 차례(제작자 "공개된거 새거부터 오래된거, 그리고 공개 안된거 새거부터 오래된거"): 공개 안 된 것은 새로 만든 것부터.
+// RE는 리메이크를 시작한 때(12-08)로 보아 원래 작품들보다 새것으로 친다(그 안에서는 번호가 큰 것부터)
+const made = w => (w.re ? 1000 : 0) + (w.no || 0);
+const soonList = WORKS.filter(w => w.soon && !w.crack).sort((a, b) => made(b) - made(a));
 const gridSoon = document.getElementById("grid-soon");
 if(!soonList.length) document.getElementById("soon").hidden = true;
 soonList.forEach(w => addCard(w, gridSoon, "soon"));
-const olds = WORKS.filter(w => w.old && w.crack).sort((a, b) => (a.released || 0) - (b.released || 0));
+const olds = WORKS.filter(w => w.old && w.crack).sort((a, b) => (b.released || 0) - (a.released || 0));
 const gridOld = document.getElementById("grid-old");
 if(!olds.length) document.getElementById("old").hidden = true;
 olds.forEach(w => addCard(w, gridOld, "old"));
 
 // 첫 화면 오른쪽: 가장 최근에 연 작품
 const feat = document.getElementById("feat");
-const f = opened[0] || soonList[0];
+const f = opened[0] || [...soonList].sort((a, b) => a.soon.localeCompare(b.soon))[0];
 if(f){
   const fhref = f.crack ? `https://crack.wrtn.ai/detail/${f.crack}" target="_blank" rel="noopener` : "#soon";
   feat.outerHTML = `<a class="feat" id="feat" href="${fhref}" style="--wbg:${f.bg};--wfg:${f.fg};--accent:${f.accent}">
