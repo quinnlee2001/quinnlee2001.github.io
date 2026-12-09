@@ -208,7 +208,8 @@ function tryLogo(card, w, i){
 
 WORKS.forEach((w, i) => { w.no = w.no || i + 1; });
 const opened = WORKS.filter(w => w.crack).sort((a, b) => (b.released || 0) - (a.released || 0));
-const coming = WORKS.filter(w => !w.crack).sort((a, b) => b.no - a.no);
+// 2026-12-09 제작자: "비공개작이랑 구작은 사이트에서 일단 내려놓고, 작품이 공개되면 사이트도 공개". 준비 중인 작품은 허브에 싣지 않는다(WORKS에는 남겨 둠)
+const coming = [];
 const gridOpen = document.getElementById("grid-open"), gridSoon = document.getElementById("grid-soon");
 if(!opened.length) document.getElementById("sec-open").hidden = true;
 if(!coming.length) document.getElementById("sec-soon").hidden = true;
