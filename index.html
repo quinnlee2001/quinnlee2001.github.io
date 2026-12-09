@@ -257,14 +257,15 @@ const WORKS = [
    tags:"좀비 아포칼립스 · 로드무비 · 서울에서 남쪽으로", bg:"#17191d", fg:"#eef0f2", accent:"#f5c400", live:true},
   {no:6, slug:"gatherer", soon:"2026-12-29", title:"출입 금지 7년째, 신입 채집꾼 구함", line:"일당 높음. 생존 확률은 공개합니다.",
    tags:"생존물 · 군상극 · 출입 금지 구역", bg:"#0c0f14", fg:"#f4f6fa", accent:"#e08a3c", live:true},
-  {no:7, slug:"emptythrone", title:"빈 왕좌, 앉을 사람 구함", line:"왕좌가 다섯 해째 비었습니다. 지원은 여관에서.",
+  {no:7, slug:"emptythrone", ready:true, title:"빈 왕좌, 앉을 사람 구함", line:"왕좌가 다섯 해째 비었습니다. 지원은 여관에서.",
    tags:"중세 판타지 · 전쟁과 세력 키우기 · 왕이 빈 나라", bg:"#17120d", fg:"#efe6d2", accent:"#c9a24a", live:true},
-  {no:8, slug:"dotori", title:"도토리 정거장은 오늘도 사고 중", line:"보급선 오기까지 14일. 오늘의 사고는 뭘까요?",
+  {no:8, slug:"dotori", ready:true, title:"도토리 정거장은 오늘도 사고 중", line:"보급선 오기까지 14일. 오늘의 사고는 뭘까요?",
    tags:"SF · 시트콤 · 낡은 우주 정거장", bg:"#f6eedc", fg:"#3a2a1e", accent:"#8a5228", live:true},
   {no:9, slug:"seconddoor", title:"두 번째 문 뒤의 술집", line:"술이 없는 도시, 두 번째 문을 여세요.",
    tags:"범죄물 · 조직 암투 · 금주법 시대 도시", bg:"#100b08", fg:"#efe4c9", accent:"#c9a24a", live:true},
   {no:10, slug:"crashsite", title:"불시착한 사람, 여기 또 있습니다", line:"먼저 떨어진 사람들이 당신을 기다립니다.",
    tags:"SF · 생존 군상극 · 낯선 행성", bg:"#0b1222", fg:"#eef1f4", accent:"#ff6a1a", live:true},
+  // ready:true = 공개일은 없지만 새 틀 사이트를 켠 작품(2026-12-09 제작자: "사이트는 만들어지면 활성화하고 허브에도 보이게 해줘"). 공개 예정 칸에 '공개일 준비 중'으로 뜬다
   // 11번부터는 사이트가 올라오는 대로 넣는다. 빠진 번호가 있어 no(만든 차례)를 적는다. live 는 사이트가 뜬 것을 확인한 뒤에 넣는다(없으면 허브가 스스로 확인한다)
   {no:11, slug:"rejoin", title:"탈퇴한 파티원의 복귀 신청", line:"떠난 넷이 돌아오겠답니다. 남은 의자는 다섯.",
    tags:"판타지 · 후회물 코미디 · 미궁 도시", bg:"#2b2244", fg:"#f7ecd6", accent:"#f2994a"},
@@ -301,7 +302,7 @@ const esc = s => s.replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'
 
 const base = w => (!w.crack && w.site) ? w.site : "/" + w.slug + "/" + (w.gupan ? "gupan/" : "");
 const DAYS = "일월화수목금토";
-const soonLabel = w => { const d = new Date(w.soon + "T00:00:00+09:00"); return `${d.getMonth()+1}월 ${d.getDate()}일(${DAYS[d.getDay()]}) 공개`; };
+const soonLabel = w => { if(!w.soon) return "공개일 준비 중"; const d = new Date(w.soon + "T00:00:00+09:00"); return `${d.getMonth()+1}월 ${d.getDate()}일(${DAYS[d.getDay()]}) 공개`; };
 function setSite(card, w, live){
   const door = card.querySelector(".door"), btn = card.querySelector(".btn.site");
   if(live){
@@ -363,7 +364,7 @@ opened.forEach(w => addCard(w, grid, "open"));
 // 차례(제작자 "공개된거 새거부터 오래된거, 그리고 공개 안된거 새거부터 오래된거"): 공개 안 된 것은 새로 만든 것부터.
 // RE는 리메이크를 시작한 때(12-08)로 보아 원래 작품들보다 새것으로 친다(그 안에서는 번호가 큰 것부터)
 const made = w => (w.re ? 1000 : 0) + (w.no || 0);
-const soonList = WORKS.filter(w => w.soon && !w.crack).sort((a, b) => made(b) - made(a));
+const soonList = WORKS.filter(w => (w.soon || w.ready) && !w.crack).sort((a, b) => made(b) - made(a));
 const gridSoon = document.getElementById("grid-soon");
 if(!soonList.length) document.getElementById("soon").hidden = true;
 soonList.forEach(w => addCard(w, gridSoon, "soon"));
@@ -374,7 +375,7 @@ olds.forEach(w => addCard(w, gridOld, "old"));
 
 // 첫 화면 오른쪽: 가장 최근에 연 작품
 const feat = document.getElementById("feat");
-const f = opened[0] || [...soonList].sort((a, b) => a.soon.localeCompare(b.soon))[0];
+const f = opened[0] || [...soonList].filter(w => w.soon).sort((a, b) => a.soon.localeCompare(b.soon))[0];
 if(f){
   const fhref = f.crack ? `https://crack.wrtn.ai/detail/${f.crack}" target="_blank" rel="noopener` : "#soon";
   feat.outerHTML = `<a class="feat" id="feat" href="${fhref}" style="--wbg:${f.bg};--wfg:${f.fg};--accent:${f.accent}">
