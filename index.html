@@ -292,7 +292,7 @@ const WORKS = [
    tags:"정치 로맨스 · 휴전 협상 · 두 나라 사이의 섬", bg:"#ece6d6", fg:"#1f2528", accent:"#2f6b6b", live:true},
   {no:23, slug:"liaison", title:"장군님은 참호를 본 적이 없습니다", line:"사령부 명령도 참호 편지도 다 당신 가방을 거칩니다.",
    tags:"전쟁물 · 블랙코미디 · 성과 참호 사이", bg:"#ebe3cc", fg:"#1f2124", accent:"#a3322a", live:true},
-  {no:24, contest:true, slug:"mercenaries", ready:true, title:"독재자 몰아낼 용병, 얼굴 보고 고른 건 아닙니다", line:"내가 고른 남자들과, 독재자의 섬을 되찾는다.",
+  {no:24, contest:true, slug:"mercenaries", ready:true, crack:"6b25612df36e229e6d5bc8ab", released:1, title:"독재자 몰아낼 용병, 얼굴 보고 고른 건 아닙니다", line:"내가 고른 남자들과, 독재자의 섬을 되찾는다.",
    tags:"용병물 · 코미디 액션 · 열대 섬나라", bg:"#0c2730", fg:"#efe8d2", accent:"#9ab04a", live:true},
   // 2026 겨울 여성향 대회작(크랙 '여성향 IP 대규모 매입전', 12-18). 25번 뒤의 HL판. slug는 허브가 정한 가안이고, 소개 사이트를 만들 때 이 이름을 쓴다
   {no:25, contest:true, slug:"subcontract", title:"3차 하청 공략팀, 사장님도 좀 쉬세요", line:"지친 남자들을 쉬게 했더니, 다들 사장님만 챙겨요.",
@@ -390,15 +390,17 @@ opened.forEach(w => addCard(w, grid, "open"));
 // 차례(제작자 "공개된거 새거부터 오래된거, 그리고 공개 안된거 새거부터 오래된거"): 공개 안 된 것은 새로 만든 것부터.
 // RE는 리메이크를 시작한 때(12-08)로 보아 원래 작품들보다 새것으로 친다(그 안에서는 번호가 큰 것부터)
 const made = w => (w.re ? 1000 : 0) + (w.no || 0);
-const soonList = WORKS.filter(w => (w.soon || w.ready) && !w.crack && !w.contest).sort((a, b) => made(b) - made(a));
+// SHOW_SOON=false: 공개한 작품만 싣는다(2026-12-23 제작자 "지금 허브 사이트에는 용병단 사이트만 올려놔줘"). 공개 예정작을 다시 보이려면 true
+const SHOW_SOON = false;
+const soonList = WORKS.filter(w => SHOW_SOON && (w.soon || w.ready) && !w.crack && !w.contest).sort((a, b) => made(b) - made(a));
 // 대회작: 연 것(최근 연 것부터) 다음에 아직 안 연 것(새로 만든 것부터)
 const contestList = [...WORKS.filter(w => w.contest && w.crack).sort((a, b) => (b.released || 0) - (a.released || 0)),
-                     ...WORKS.filter(w => w.contest && !w.crack).sort((a, b) => made(b) - made(a))];
+                     ...WORKS.filter(w => SHOW_SOON && w.contest && !w.crack).sort((a, b) => made(b) - made(a))];
 const gridContest = document.getElementById("grid-contest");
 if(!contestList.length) document.getElementById("contest").hidden = true;
 contestList.forEach(w => addCard(w, gridContest, w.crack ? "open" : "soon"));
 const gridSoon = document.getElementById("grid-soon");
-if(!soonList.length) document.getElementById("soon").hidden = true;
+if(!soonList.length){ document.getElementById("soon").hidden = true; document.querySelectorAll('a[href="#soon"]').forEach(x => x.hidden = true); }
 soonList.forEach(w => addCard(w, gridSoon, "soon"));
 const olds = WORKS.filter(w => w.old && w.crack).sort((a, b) => (b.released || 0) - (a.released || 0));
 const gridOld = document.getElementById("grid-old");
