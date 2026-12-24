@@ -146,7 +146,6 @@ a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
     </a>
     <nav class="nav" aria-label="차례">
       <a href="#works">공개 중인 이야기</a>
-      <a href="#contest">대회작</a>
       <a href="#soon">공개 예정</a>
       <a href="#about">안내</a>
     </nav>
@@ -179,16 +178,6 @@ a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
     </div>
   </section>
 
-  <section class="sec" id="contest">
-    <div class="wrap">
-      <div class="sec-head">
-        <div><div class="mono">02 / Winter Contest</div><h2>2026 겨울 여성향 대회작<i>.</i></h2></div>
-        <p>크랙의 여성향 대규모 매입전에 내는 HL판입니다. 남자 주인공들과 설레는 이야기로 다시 지었고, 준비가 끝나는 대로 하나씩 엽니다.</p>
-      </div>
-      <div class="grid" id="grid-contest"></div>
-    </div>
-  </section>
-
   <section class="sec" id="soon">
     <div class="wrap">
       <div class="sec-head">
@@ -217,7 +206,7 @@ a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
       </div>
       <div class="notes">
         <div class="note"><div class="mono">01</div><b>울트라챗 1.0을 권합니다</b><p>답이 중간에 끊기면 다시 생성하거나 하이퍼챗 1.0으로 바꿔 보세요.</p></div>
-        <div class="note"><div class="mono">02</div><b>등장인물은 스무 명 안팎</b><p>모두 성인이고, 이야기와 인물, 장소는 모두 지어낸 것입니다.</p></div>
+        <div class="note"><div class="mono">02</div><b>등장인물은 스무~서른 명</b><p>모두 성인이고, 이야기와 인물, 장소는 모두 지어낸 것입니다.</p></div>
         <div class="note"><div class="mono">03</div><b>추천 프로필로 바로 시작</b><p>작품마다 준비한 추천 대화 프로필을 고르면 양식 없이 바로 들어갑니다.</p></div>
       </div>
     </div>
@@ -237,7 +226,7 @@ a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 <script>
 // 작품 목록. 새 작품은 여기에 한 줄 더한다. 만든 순서대로 둔다(번호가 된다).
 // tags 는 '갈래 · 결 · 무대' 세 칸(2026-12-07 제작자: 포맷 통일).
-// slug=소개 사이트 폴더 이름, crack=크랙 작품 주소의 끝자리(공개한 작품만), released=공개한 차례, live=소개 사이트가 올라가 있는지
+// slug=소개 사이트 폴더 이름, crack=크랙 작품 주소의 끝자리(공개한 작품만), released=공개한 차례, live=소개 사이트가 올라가 있는지, gone=공개했다가 지운 작품(싣지 않음. 12-24 제작자가 용병단 공개판을 지움)
 // old:true = 구판(허브에 싣지 않음, 사이트는 /<slug>/gupan/), re:true = 리메이크(no는 원래 번호, 정렬에만 씀). 2026-12-22 제작자: 구판 스토리·챗을 다 지워 RE판이 본판, "다 빼" → 제목과 번호 옆의 RE를 뺌
 // 2026-12-09 제작자: "비공개작이랑 구작은 사이트에서 일단 내려놓고, 작품이 공개되면 사이트도 공개". 허브에는 공개 중인 새 판만 싣는다.
 // 2026-12-18 제작자: 구판 넷을 크랙에서 지움("방금 구작 4개는 다 지웠어, 사이트도 그걸 반영하고"). 구판 줄을 빼서 구판 칸은 저절로 숨는다.
@@ -252,70 +241,70 @@ const WORKS = [
    tags:"사이버펑크 · 블랙코미디 · 인천", bg:"#1b2220", fg:"#efe9d8", accent:"#5fb3ac"},
   {no:4, slug:"sclass", re:true, soon:"2026-12-30", site:"/sclass/re-draft/", title:"S급은 오늘 연차입니다", line:"죄송합니다. S급은 오늘 연차입니다.",
    tags:"히어로물 · 블랙코미디 · 대전", bg:"#0b1322", fg:"#e9eef7", accent:"#ffd84d"},
-  {no:5, contest:true, slug:"zombiezone", ready:true, title:"전방에 좀비, 조수석은 비어 있습니다", line:"좀비 피해 남쪽으로, 조수석엔 누굴 태울까요?",
+  {no:5, slug:"zombiezone", ready:true, title:"전방에 좀비, 조수석은 비어 있습니다", line:"좀비 피해 남쪽으로, 조수석엔 누굴 태울까요?",
    tags:"좀비 아포칼립스 · 로드무비 · 서울에서 남쪽으로", bg:"#17191d", fg:"#eef0f2", accent:"#f5c400", live:true},
-  {no:6, contest:true, slug:"gatherer", ready:true, title:"출입 금지 7년째, 사수님은 제 이름을 안 부릅니다", line:"일당 높음. 세 번 살아 나오면 사수가 이름을 묻는다.",
+  {no:6, slug:"gatherer", ready:true, title:"출입 금지 7년째, 사수님은 제 이름을 안 부릅니다", line:"일당 높음. 세 번 살아 나오면 사수가 이름을 묻는다.",
    tags:"생존물 · 군상극 · 출입 금지 구역", bg:"#0c0f14", fg:"#f4f6fa", accent:"#e08a3c", live:true},
-  {no:7, contest:true, slug:"emptythrone", ready:true, title:"빈 왕좌, 옆자리 지원자 받습니다", line:"빈 왕좌로 가는 길, 곁에 설 사람을 고르세요.",
+  {no:7, slug:"emptythrone", ready:true, title:"빈 왕좌, 옆자리 지원자 받습니다", line:"빈 왕좌로 가는 길, 곁에 설 사람을 고르세요.",
    tags:"로맨스 판타지 · 세력 키우기 · 왕이 빈 나라", bg:"#17120d", fg:"#efe6d2", accent:"#c9a24a", live:true},
-  {no:8, contest:true, slug:"dotori", ready:true, title:"도토리 정거장은 오늘도 사고 중", line:"보급선 오기까지 14일, 사고도 설렘도 매일.",
+  {no:8, slug:"dotori", ready:true, title:"도토리 정거장은 오늘도 사고 중", line:"보급선 오기까지 14일, 사고도 설렘도 매일.",
    tags:"SF · 시트콤 · 낡은 우주 정거장", bg:"#f6eedc", fg:"#3a2a1e", accent:"#8a5228", live:true},
-  {no:9, contest:true, slug:"seconddoor", ready:true, title:"두 번째 문 뒤의 술집엔 위험한 남자들이 온다", line:"술 없는 도시, 위험한 남자들은 두 번째 문으로 온다.",
+  {no:9, slug:"seconddoor", ready:true, title:"두 번째 문 뒤의 술집엔 위험한 남자들이 온다", line:"술 없는 도시, 위험한 남자들은 두 번째 문으로 온다.",
    tags:"범죄 로맨스 · 조직 암투 · 금주법 시대 도시", bg:"#100b08", fg:"#efe4c9", accent:"#c9a24a", live:true},
-  {no:10, contest:true, slug:"crashsite", ready:true, title:"불시착한 사람, 여기 또 있습니다", line:"이 겨울, 먼저 떨어진 남자들이 당신을 기다립니다.",
+  {no:10, slug:"crashsite", ready:true, title:"불시착한 사람, 여기 또 있습니다", line:"이 겨울, 먼저 떨어진 남자들이 당신을 기다립니다.",
    tags:"SF · 생존 군상극 · 낯선 행성", bg:"#0b1222", fg:"#eef1f4", accent:"#ff6a1a", live:true},
   // ready:true = 공개일은 없지만 새 틀 사이트를 켠 작품(2026-12-09 제작자: "사이트는 만들어지면 활성화하고 허브에도 보이게 해줘"). 공개 예정 칸에 '공개일 준비 중'으로 뜬다
   // 11번부터는 사이트가 올라오는 대로 넣는다. 빠진 번호가 있어 no(만든 차례)를 적는다. live 는 사이트가 뜬 것을 확인한 뒤에 넣는다(없으면 허브가 스스로 확인한다)
-  {no:11, contest:true, slug:"rejoin", ready:true, title:"탈퇴한 파티원의 복귀 신청", line:"나를 떠난 네 남자가 복귀 신청서를 냈습니다.",
+  {no:11, slug:"rejoin", ready:true, title:"탈퇴한 파티원의 복귀 신청", line:"나를 떠난 네 남자가 복귀 신청서를 냈습니다.",
    tags:"판타지 · 후회 로맨스 코미디 · 미궁 도시", bg:"#2b2244", fg:"#f7ecd6", accent:"#f2994a"},
-  {no:12, contest:true, slug:"ontime", ready:true, title:"내일 신고는 어제 처리", line:"어제로 새치기한 사람, 잡으러 갑니다. 퇴근길엔 설렘.",
+  {no:12, slug:"ontime", ready:true, title:"내일 신고는 어제 처리", line:"어제로 새치기한 사람, 잡으러 갑니다. 퇴근길엔 설렘.",
    tags:"스팀펑크 · 관청 로맨스 코미디 · 황동 관청", bg:"#0b1322", fg:"#efe6cf", accent:"#c9a24c"},
   {no:13, slug:"nextstop", title:"다음 정거장은 종말, 종말입니다.", line:"퇴근길 정체 21년째, 열차는 아직 운행 중입니다.",
    tags:"아포칼립스 · 풍자 · 서울 지하철", bg:"#0f1828", fg:"#eef0ea", accent:"#f08a3c"},
-  {no:14, contest:true, slug:"jeonha", title:"전하, 아니 되옵니다", line:"여왕인데 윤허가 안 납니다.",
+  {no:14, slug:"jeonha", title:"전하, 아니 되옵니다", line:"여왕인데 윤허가 안 납니다.",
    tags:"궁중 로맨스 코미디 · 붕당 풍자 · 가상의 조선", bg:"#f2e8d2", fg:"#211c16", accent:"#b3261e"},
-  {no:15, contest:true, slug:"housegods", title:"터줏대감이 너무 많습니다", line:"방은 셋, 먼저 온 신은 열둘. 설렘은 관리비 별도.",
+  {no:15, slug:"housegods", title:"터줏대감이 너무 많습니다", line:"방은 셋, 먼저 온 신은 열둘. 설렘은 관리비 별도.",
    tags:"민속 판타지 · 동거 로맨스 코미디 · 새 아파트", bg:"#f5f1e8", fg:"#2a2521", accent:"#d5452c"},
-  {no:16, contest:true, slug:"kindghosts", title:"괴담들은 사실 친절합니다", line:"무섭다고 소문난 그 남자들, 실은 다정합니다.",
+  {no:16, slug:"kindghosts", title:"괴담들은 사실 친절합니다", line:"무섭다고 소문난 그 남자들, 실은 다정합니다.",
    tags:"괴담 · 일상 로맨스 · 밤의 동네", bg:"#0f1828", fg:"#f4eedc", accent:"#f2b33d"},
-  {no:17, contest:true, slug:"neoncoast", title:"배지는 서랍에 두고, 그 남자에겐 가짜 이름을", line:"형사인 게 들키면 끝인데, 보스가 이야기를 청한다.",
+  {no:17, slug:"neoncoast", title:"배지는 서랍에 두고, 그 남자에겐 가짜 이름을", line:"형사인 게 들키면 끝인데, 보스가 이야기를 청한다.",
    tags:"느와르 로맨스 · 위장 수사 · 1980년대 해안 도시", bg:"#121630", fg:"#f3ecf6", accent:"#ff9a52", live:true},
-  {no:18, contest:true, slug:"firstday", title:"나라 곳간은 비었고, 경호관은 우산을 듭니다", line:"대통령님, 연애는 결재 뒤에 하시죠.",
+  {no:18, slug:"firstday", title:"나라 곳간은 비었고, 경호관은 우산을 듭니다", line:"대통령님, 연애는 결재 뒤에 하시죠.",
    tags:"정치 드라마 · 국정 운영 · 지어낸 공화국", bg:"#e9ebe0", fg:"#1f2a2c", accent:"#9a7a2c", live:true},
-  {no:19, contest:true, slug:"twowells", title:"이 우물은 안 팝니다", line:"기차가 오기까지 보름, 우물도 마음도 안 팝니다.",
+  {no:19, slug:"twowells", title:"이 우물은 안 팝니다", line:"기차가 오기까지 보름, 우물도 마음도 안 팝니다.",
    tags:"서부 로맨스 · 땅 지키기 · 국경 마을", bg:"#ecdfc3", fg:"#2b241f", accent:"#b9643a", live:true},
-  {no:20, contest:true, slug:"lastshare", title:"회장님 유언장에 제 이름이 있습니다", line:"후계자 넷이 나를 원한다. 정확히는 내 한 주를.",
+  {no:20, slug:"lastshare", title:"회장님 유언장에 제 이름이 있습니다", line:"후계자 넷이 나를 원한다. 정확히는 내 한 주를.",
    tags:"레트로퓨처 · 재벌 로맨스 코미디 · 바닷가 공업 도시", bg:"#f3ead2", fg:"#23221f", accent:"#c0566a", live:true},
   {no:21, slug:"suspect", title:"오늘의 불순분자는 당신입니다", line:"첫 출근 날 아침, 방송에 제 이름이 나왔습니다.",
    tags:"근미래 · 블랙코미디 · 친절한 감시 도시", bg:"#f7f3e6", fg:"#28313b", accent:"#3f6f94", live:true},
-  {no:22, contest:true, slug:"twoshores", title:"통역사는 아무 편도 아닙니다", line:"적국 남자의 속마음까지 내가 옮깁니다.",
+  {no:22, slug:"twoshores", title:"통역사는 아무 편도 아닙니다", line:"적국 남자의 속마음까지 내가 옮깁니다.",
    tags:"정치 로맨스 · 휴전 협상 · 두 나라 사이의 섬", bg:"#ece6d6", fg:"#1f2528", accent:"#2f6b6b", live:true},
   {no:23, slug:"liaison", title:"장군님은 참호를 본 적이 없습니다", line:"사령부 명령도 참호 편지도 다 당신 가방을 거칩니다.",
    tags:"전쟁물 · 블랙코미디 · 성과 참호 사이", bg:"#ebe3cc", fg:"#1f2124", accent:"#a3322a", live:true},
-  {no:24, contest:true, slug:"mercenaries", ready:true, crack:"6b25612df36e229e6d5bc8ab", released:1, title:"독재자 몰아낼 용병, 얼굴 보고 고른 건 아닙니다", line:"내가 고른 남자들과, 독재자의 섬을 되찾는다.",
+  {no:24, slug:"mercenaries", gone:true, title:"독재자 몰아낼 용병, 얼굴 보고 고른 건 아닙니다", line:"내가 고른 남자들과, 독재자의 섬을 되찾는다.",
    tags:"용병물 · 코미디 액션 · 열대 섬나라", bg:"#0c2730", fg:"#efe8d2", accent:"#9ab04a", live:true},
-  // 2026 겨울 여성향 대회작(크랙 '여성향 IP 대규모 매입전', 12-18). 25번 뒤의 HL판. slug는 허브가 정한 가안이고, 소개 사이트를 만들 때 이 이름을 쓴다
-  {no:25, contest:true, slug:"subcontract", title:"3차 하청 공략팀, 사장님도 좀 쉬세요", line:"지친 남자들을 쉬게 했더니, 다들 사장님만 챙겨요.",
+  // 2026-12-24: 여성향 매입전은 나가지 않고(제작자 "대회는 포기") 남성향으로 다시 만든다. 아래 제목·한 줄은 12-24 전 가제라 공개할 때 고친다
+  {no:25, slug:"subcontract", title:"3차 하청 공략팀, 사장님도 좀 쉬세요", line:"지친 남자들을 쉬게 했더니, 다들 사장님만 챙겨요.",
    tags:"현대 판타지 로맨스 · 헌터 · 하청 경영", bg:"#1b2026", fg:"#eef0ea", accent:"#e8b33a"},
-  {no:26, contest:true, slug:"dontrescue", title:"용사님 구하러 오지 마세요", line:"구하러 온 용사님이, 변장한 저한테 반했어요.",
+  {no:26, slug:"dontrescue", title:"용사님 구하러 오지 마세요", line:"구하러 온 용사님이, 변장한 저한테 반했어요.",
    tags:"로맨스 판타지 · 코미디 · 마왕령", bg:"#1d1430", fg:"#f6ecf2", accent:"#e88fb4"},
-  {no:27, contest:true, slug:"hilldungeon", title:"내 집이 던전이 됐더니, 남자들이 돌아가질 않습니다", line:"도둑 셋 쫓았더니 남자 열넷이 몰려왔다.",
+  {no:27, slug:"hilldungeon", title:"내 집이 던전이 됐더니, 남자들이 돌아가질 않습니다", line:"도둑 셋 쫓았더니 남자 열넷이 몰려왔다.",
    tags:"로맨스 판타지 · 로코 · 시골 던전 경영", bg:"#2a2114", fg:"#f7efdc", accent:"#e0a84a"},
-  {no:28, contest:true, slug:"noticesent", title:"예고장은 이미 보냈습니다", line:"크루의 남자들과 큰손을 털어라. 아무도 다치지 않게.",
+  {no:28, slug:"noticesent", title:"예고장은 이미 보냈습니다", line:"크루의 남자들과 큰손을 털어라. 아무도 다치지 않게.",
    tags:"케이퍼 · 로맨스 · 지어낸 도시의 밤", bg:"#0e1116", fg:"#f1ece2", accent:"#c8a26a"},
-  {no:30, contest:true, slug:"caughtagain", title:"오늘도 저승사자에게 잡혔습니다", line:"달아날 때마다 잡혔다. 매번, 같은 사자에게.",
+  {no:30, slug:"caughtagain", title:"오늘도 저승사자에게 잡혔습니다", line:"달아날 때마다 잡혔다. 매번, 같은 사자에게.",
    tags:"저승 판타지 · 로맨스 코미디 · 이승과 저승 사이", bg:"#101418", fg:"#eef0f0", accent:"#8fb8c9"},
-  {no:31, contest:true, slug:"wulinledger", title:"내 객잔 장부는 무림 맹주가 씁니다", line:"빚 삼천 냥 객잔 새 여주인, 단골은 전부 무림 고수.",
+  {no:31, slug:"wulinledger", title:"내 객잔 장부는 무림 맹주가 씁니다", line:"빚 삼천 냥 객잔 새 여주인, 단골은 전부 무림 고수.",
    tags:"무협 · 로맨스 코미디 · 빚진 객잔", bg:"#2a1712", fg:"#f3e7cf", accent:"#c8452f"},
-  {no:32, contest:true, slug:"stillsailing", title:"선장님, 이 배는 아직 항해 중입니다", line:"갇힌 함장은 아직 날 선장이라 부르지 않는다.",
+  {no:32, slug:"stillsailing", title:"선장님, 이 배는 아직 항해 중입니다", line:"갇힌 함장은 아직 날 선장이라 부르지 않는다.",
    tags:"항해물 · 로맨스 · 지어낸 군도", bg:"#0b1d2a", fg:"#eee6d4", accent:"#d9a441"},
-  {no:33, contest:true, slug:"rentdue", title:"탐정 사무소 월세가 석 달 밀렸습니다", line:"범인은 맞힐 수 있다. 이 남자들 속은 모르겠다.",
+  {no:33, slug:"rentdue", title:"탐정 사무소 월세가 석 달 밀렸습니다", line:"범인은 맞힐 수 있다. 이 남자들 속은 모르겠다.",
    tags:"추리 · 로맨스 · 1930년대 항구 도시", bg:"#1a1712", fg:"#efe6d0", accent:"#b8373a"},
-  {no:34, contest:true, slug:"demoninlaws", ready:true, title:"계약 결혼인데 시댁이 마왕성입니다", line:"마왕의 며느리가 됐다. 남편은 계약서를 내밀었다.",
+  {no:34, slug:"demoninlaws", ready:true, title:"계약 결혼인데 시댁이 마왕성입니다", line:"마왕의 며느리가 됐다. 남편은 계약서를 내밀었다.",
    tags:"로맨스 판타지 · 계약 결혼 · 마왕성", bg:"#1a0d1c", fg:"#f4e9ef", accent:"#c04a6a"},
-  {no:35, contest:true, slug:"clubroom", title:"폐부 예정 동아리에 남자들이 찾아옵니다", line:"대학 축제까지 60일, 부원은 나 하나. 남자는 많다.",
+  {no:35, slug:"clubroom", title:"폐부 예정 동아리에 남자들이 찾아옵니다", line:"대학 축제까지 60일, 부원은 나 하나. 남자는 많다.",
    tags:"캠퍼스물 · 로맨스 코미디 · 한들대학교", bg:"#f4efe2", fg:"#2a2622", accent:"#e0703a"},
-  {no:36, contest:true, slug:"dungeoninn", title:"던전 여관 주인장은 연애할 틈이 없습니다", line:"손님은 손님일 뿐인데, 단골이 자꾸 늦게 갑니다.",
+  {no:36, slug:"dungeoninn", title:"던전 여관 주인장은 연애할 틈이 없습니다", line:"손님은 손님일 뿐인데, 단골이 자꾸 늦게 갑니다.",
    tags:"던전 판타지 · 여관 로맨스 · 던전 속 여관", bg:"#16201a", fg:"#f1ead6", accent:"#e0a24a"},
 ];
 const LOGOS = ["title-logo.webp", "title.webp"];   // 소개 사이트의 제목 그림 이름(있는 것을 차례로 찾는다)
@@ -343,15 +332,13 @@ function tryImg(img, w, names, i, onFail){
 }
 
 WORKS.forEach((w, i) => { w.no = w.no || i + 1; });
-// contest:true = 2026 겨울 여성향 대회작(12-18 제작자: "HL 작으로 낼 것들은 따로 … 카테고리를 만들자", 이름은 "허브에, 그 이름으로"). 대회작은 자기 칸에만 싣는다
-const openedAll = WORKS.filter(w => w.crack && !w.old).sort((a, b) => (b.released || 0) - (a.released || 0));
-const opened = openedAll.filter(w => !w.contest);
+// (지난 기록) contest:true = 2026 겨울 여성향 대회작. 12-24 대회를 접어 칸과 표시를 뺐다. 원래 메모:(12-18 제작자: "HL 작으로 낼 것들은 따로 … 카테고리를 만들자", 이름은 "허브에, 그 이름으로"). 대회작은 자기 칸에만 싣는다
+const openedAll = WORKS.filter(w => w.crack && !w.old && !w.gone).sort((a, b) => (b.released || 0) - (a.released || 0));
+const opened = openedAll;
 const grid = document.getElementById("grid-open");
 
-if(!opened.length && openedAll.length){
-  grid.outerHTML = `<div class="none"><b>지금은 대회작만 열려 있습니다</b>아래 '2026 겨울 여성향 대회작' 칸에서 플레이할 수 있습니다.</div>`;
-}else if(!opened.length){
-  grid.outerHTML = `<div class="none"><b>새로 만든 판을 여는 중입니다</b>공개되는 날 여기에 가장 먼저 붙습니다. 그동안은 아래 공개 예정작의 안내문을 읽어 볼 수 있습니다.</div>`;
+if(!opened.length){
+  grid.outerHTML = `<div class="none"><b>새로 만든 판을 여는 중입니다</b>공개되는 날 여기에 가장 먼저 붙습니다.</div>`;
 }
 function addCard(w, gridEl, mode){
   const old = mode === "old", soon = mode === "soon";
@@ -392,17 +379,11 @@ opened.forEach(w => addCard(w, grid, "open"));
 const made = w => (w.re ? 1000 : 0) + (w.no || 0);
 // SHOW_SOON=false: 공개한 작품만 싣는다(2026-12-23 제작자 "지금 허브 사이트에는 용병단 사이트만 올려놔줘"). 공개 예정작을 다시 보이려면 true
 const SHOW_SOON = false;
-const soonList = WORKS.filter(w => SHOW_SOON && (w.soon || w.ready) && !w.crack && !w.contest).sort((a, b) => made(b) - made(a));
-// 대회작: 연 것(최근 연 것부터) 다음에 아직 안 연 것(새로 만든 것부터)
-const contestList = [...WORKS.filter(w => w.contest && w.crack).sort((a, b) => (b.released || 0) - (a.released || 0)),
-                     ...WORKS.filter(w => SHOW_SOON && w.contest && !w.crack).sort((a, b) => made(b) - made(a))];
-const gridContest = document.getElementById("grid-contest");
-if(!contestList.length) document.getElementById("contest").hidden = true;
-contestList.forEach(w => addCard(w, gridContest, w.crack ? "open" : "soon"));
+const soonList = WORKS.filter(w => SHOW_SOON && (w.soon || w.ready) && !w.crack && !w.gone).sort((a, b) => made(b) - made(a));
 const gridSoon = document.getElementById("grid-soon");
 if(!soonList.length){ document.getElementById("soon").hidden = true; document.querySelectorAll('a[href="#soon"]').forEach(x => x.hidden = true); }
 soonList.forEach(w => addCard(w, gridSoon, "soon"));
-const olds = WORKS.filter(w => w.old && w.crack).sort((a, b) => (b.released || 0) - (a.released || 0));
+const olds = WORKS.filter(w => w.old && w.crack && !w.gone).sort((a, b) => (b.released || 0) - (a.released || 0));
 const gridOld = document.getElementById("grid-old");
 if(!olds.length) document.getElementById("old").hidden = true;
 olds.forEach(w => addCard(w, gridOld, "old"));
@@ -427,14 +408,14 @@ if(f){
 }
 
 document.getElementById("strip").innerHTML =
-  `<span>공개 중 <b>${openedAll.length}</b>편 · 대회작 <b>${contestList.length}</b>편 · 예정 <b>${soonList.length}</b>편</span><span>준비되는 대로 하나씩</span><span>권장 모드 · 울트라챗 1.0</span><a href="#works" style="text-decoration:none">이야기 보기 ↓</a>`;
+  `<span>공개 중 <b>${openedAll.length}</b>편 · 예정 <b>${soonList.length}</b>편</span><span>준비되는 대로 하나씩</span><span>권장 모드 · 울트라챗 1.0</span><a href="#works" style="text-decoration:none">이야기 보기 ↓</a>`;
 
 // 차례 띠: 지금 보고 있는 절에 밑줄
 const links = [...document.querySelectorAll(".nav a")];
 const io = new IntersectionObserver(es => es.forEach(e => {
   if(e.isIntersecting) links.forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#" + e.target.id));
 }), {rootMargin:"-40% 0px -55% 0px"});
-["works","contest","soon","old","about"].forEach(id => io.observe(document.getElementById(id)));
+["works","soon","old","about"].forEach(id => io.observe(document.getElementById(id)));
 </script>
 </body>
 </html>
